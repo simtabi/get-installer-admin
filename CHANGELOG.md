@@ -33,6 +33,32 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - `INITIALIZE.md` documents the `composer create-project laravel/laravel`
   bootstrap + Passport + Inertia + React + tenancy steps in order.
 
+### Changed
+
+- **Upgraded to Laravel 13** (`laravel/framework` v12.74.0 to v13.46.0). The
+  PHP floor moves to `^8.3`, Laravel 13's own floor, and
+  `config.platform.php` to `8.3.0`; the CI matrix already runs 8.3 and 8.4,
+  so it is unchanged. The upgrade also clears 11 security advisories that
+  `composer audit` reported against v12.74.0 (9 medium in
+  `laravel/framework`, fixed in v12.77.0/v13.46.0 — X-Forwarded-Prefix URL
+  injection, Vite asset-tag HTML injection, an `enforceSameOrigin()` open
+  redirect, and six `distinct`-rule bypass and DoS advisories) and 2 low in
+  `guzzlehttp/guzzle`, which moves to 8.7.0. `composer audit` now reports
+  none. No application code needed changing: every breaking change in the
+  13.x upgrade guide was checked against this tree and none applies —
+  `PreventRequestForgery` (no `VerifyCsrfToken` reference), cache
+  `serializable_classes`, `upsert()` with an empty `uniqueBy`, nested
+  `withoutGlobalScope` (present only in a `TenantScope` docblock),
+  `MustVerifyEmail` (commented out in `User`), `JobAttempted`, `QueueBusy`,
+  manager `extend` callbacks, Bootstrap 3 pagination view names, and
+  `Js::from`. The hyphenated `CACHE_PREFIX`, `REDIS_PREFIX` and
+  `SESSION_COOKIE` defaults were already in this form, and
+  `config/session.php` carries no `serialization` key, so the framework's
+  own `'php'` fallback still governs and no session is invalidated.
+  `phpunit/phpunit` stays on `^11.5.50`: framework 13.46.0 declares
+  `^11.5.50 || ^12.5.8 || ^13.0.3`, so 11 is supported, and the upgrade
+  guide's `^12.0` is the skeleton's preference rather than a requirement.
+
 ### Not yet
 
 - Passport (OAuth) install — INITIALIZE.md step 2.
