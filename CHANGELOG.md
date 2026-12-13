@@ -35,6 +35,7 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
+- **Commit `af7c35b` has the wrong subject.** It reads "Advance the action-gh-release pin to v3.0.5 (#60)", but it changes only `package.json` and `package-lock.json` (the grouped npm minor and patch updates); no workflow file is touched. The subject was taken from pull request #60's title when the squash merged. `main`'s history is not rewritten, so this entry is the correction.
 - **Upgraded to Laravel 13** (`laravel/framework` v12.74.0 to v13.46.0). The
   PHP floor moves to `^8.3`, Laravel 13's own floor, and
   `config.platform.php` to `8.3.0`; the CI matrix already runs 8.3 and 8.4,
